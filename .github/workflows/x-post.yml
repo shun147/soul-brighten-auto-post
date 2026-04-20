@@ -1,0 +1,61 @@
+name: X自動投稿
+
+on:
+  schedule:
+    - cron: '0 22 * * *'   # 7:00 JST
+    - cron: '0 1 * * *'    # 10:00 JST
+    - cron: '0 3 * * *'    # 12:00 JST
+    - cron: '0 9 * * *'    # 18:00 JST
+    - cron: '0 12 * * *'   # 21:00 JST
+  workflow_dispatch:
+    inputs:
+      quote_index:
+        description: '名言インデックス (0-4)'
+        required: false
+        default: '0'
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: 日本語フォントインストール
+        run: sudo apt-get install -y fonts-noto-cjk
+
+      - name: Pythonパッケージインストール
+        run: pip install -r requirements.txt
+
+      - name: Playwright初期化
+        run: playwright install chromium --with-deps
+
+      - name: outputフォルダ作成
+        run: mkdir -p output
+
+      - name: 投稿インデックス設定
+        run: |
+          HOUR=$(TZ=Asia/Tokyo date +%H)
+          case $HOUR in
+            07) echo "QUOTE_INDEX=0" >> $GITHUB_ENV ;;
+            10) echo "QUOTE_INDEX=1" >> $GITHUB_ENV ;;
+            12) echo "QUOTE_INDEX=2" >> $GITHUB_ENV ;;
+            18) echo "QUOTE_INDEX=3" >> $GITHUB_ENV ;;
+            21) echo "QUOTE_INDEX=4" >> $GITHUB_ENV ;;
+            *)  echo "QUOTE_INDEX=${{ github.event.inputs.quote_index || '0' }}" >> $GITHUB_ENV ;;
+          esac
+
+      - name: X投稿実行
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          QUOTE_INDEX: ${{ env.QUOTE_INDEX }}
+        run: python src/main_x.py

@@ -1,0 +1,24 @@
+{
+  "brand_name": "心を輝かせる名言集",
+  "site_url": "https://soul-brighten.com",
+  "wp_api": "https://soul-brighten.com/wp-json/wp/v2",
+  "instagram_account": "soul_brighten",
+  "hashtags": {
+    "x": ["#名言", "#格言", "#心に響く言葉", "#名言集", "#魂の言葉"],
+    "instagram": ["#名言", "#格言", "#心に響く言葉", "#名言集", "#魂の言葉", "#インスピレーション", "#モチベーション"],
+    "youtube": ["名言", "格言", "心に響く言葉", "名言集", "インスピレーション"]
+  },
+  "video": {
+    "duration": 30,
+    "fps": 24,
+    "width": 1080,
+    "height": 1920,
+    "bg_color": [7, 7, 24],
+    "particle_count": 20
+  },
+  "image": {
+    "width": 1080,
+    "height": 1080,
+    "bg_color": "#F5F0E8"
+  }
+}
