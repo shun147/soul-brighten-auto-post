@@ -30,8 +30,8 @@ def post_to_x(image_path: str, hashtags: list = None) -> str:
     tags = hashtags or ["#名言", "#格言", "#心に響く言葉", "#名言集"]
     text = " ".join(tags[:4])
 
-    # v1.1 APIで投稿（v2の402エラー回避）
-    status = api_v1.update_status(status=text, media_ids=[media.media_id])
-    tweet_id = status.id_str
+    # v2 APIで投稿
+    response = client.create_tweet(text=text, media_ids=[media.media_id])
+    tweet_id = response.data["id"]
     print(f"✅ Xに投稿しました: https://twitter.com/i/web/status/{tweet_id}")
     return tweet_id
